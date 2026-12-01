@@ -68,7 +68,8 @@ public class StudentService {
                 //2단계: Stream<Student>
                 .stream()
                 //3단계: Stream<StudentDTO.Response>
-                .map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                //.map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                .map(StudentDTO.Response::fromEntity)
                 //4단계: List<StudentDTO.Response>
                 .toList();
     }
