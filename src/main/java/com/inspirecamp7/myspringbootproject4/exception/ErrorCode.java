@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum ErrorCode {
     // Common errors - 공통으로 사용할 수 있는 일반적인 에러 코드
+    //Book not found with ISBN: 9788956746425
     RESOURCE_NOT_FOUND("%s not found with %s: %s", HttpStatus.NOT_FOUND),
     RESOURCE_DUPLICATE("%s already exists with %s: %s", HttpStatus.CONFLICT),
     RESOURCE_ALREADY_EXISTS("%s already exists: %s", HttpStatus.CONFLICT),
