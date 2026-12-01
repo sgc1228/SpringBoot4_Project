@@ -16,8 +16,8 @@ public class StudentDTO {
     @AllArgsConstructor
     @Builder
     public static class Request {
-        @NotEmpty(message = "Student name is required")
-        @Size(max = 100, message = "Student name cannot exceed 100 characters")
+        @NotBlank(message = "Student name is required")
+        @Size(max = 30, message = "Student name cannot exceed 30 characters")
         private String name;
 
         @NotBlank(message = "Student number is required")
