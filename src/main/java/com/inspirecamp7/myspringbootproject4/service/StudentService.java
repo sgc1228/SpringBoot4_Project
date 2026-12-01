@@ -55,7 +55,9 @@ public class StudentService {
         //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
         List<Student> studentList = studentRepository.findAll();
         Stream<Student> studentStream = studentList.stream();
-
+        //Stream map(Function) Function의 R apply(T t)  T -> R
+        Stream<StudentDTO.Response> dtoResponseStream =
+                studentStream.map(entity -> StudentDTO.Response.fromEntity(entity));
     }
 
 
