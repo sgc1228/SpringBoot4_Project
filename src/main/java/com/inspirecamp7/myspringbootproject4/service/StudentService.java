@@ -51,7 +51,7 @@ public class StudentService {
         return StudentDTO.Response.fromEntity(student);
     }
     //Student 목록 조회
-    public List<StudentDTO.Response> getAllStudents() {
+    public List<StudentDTO.Response> getAllStudentsVer1() {
         //List<Student> => Stream<Student> => Stream<StudentDTO.Response> => List<StudentDTO.Response>
         List<Student> studentList = studentRepository.findAll();
         Stream<Student> studentStream = studentList.stream();
@@ -61,6 +61,18 @@ public class StudentService {
         List<StudentDTO.Response> dtoResponseList = dtoResponseStream.toList();
         return dtoResponseList;
     }
+
+    public List<StudentDTO.Response> getAllStudents() {
+                //1단계: List<Student>
+        return studentRepository.findAll()
+                //2단계: Stream<Student>
+                .stream()
+                //3단계: Stream<StudentDTO.Response>
+                .map(studentEntity -> StudentDTO.Response.fromEntity(studentEntity))
+                //4단계: List<StudentDTO.Response>
+                .toList();
+    }
+
 
 
 }
