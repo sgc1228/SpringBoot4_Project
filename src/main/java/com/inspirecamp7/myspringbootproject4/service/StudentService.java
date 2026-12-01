@@ -3,6 +3,7 @@ package com.inspirecamp7.myspringbootproject4.service;
 import com.inspirecamp7.myspringbootproject4.controller.dto.StudentDTO;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import com.inspirecamp7.myspringbootproject4.exception.BusinessException;
+import com.inspirecamp7.myspringbootproject4.exception.ErrorCode;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,8 @@ public class StudentService {
     public StudentDTO.Response createStudent(StudentDTO.Request request){
         //학번이 중복되면 Exception 발생
         if(studentRepository.existsByStudentNumber(request.getStudentNumber())){
-            throw new BusinessException("이미 존재하는 학번입니다.", HttpStatus.CONFLICT);
+            //throw new BusinessException("이미 존재하는 학번입니다.", HttpStatus.CONFLICT);
+            throw new BusinessException(ErrorCode.STUDENT_NUMBER_DUPLICATE,request.getStudentNumber());
         }
         //Request DTO => Entity로 변환
         Student student = Student.builder()
