@@ -46,25 +46,27 @@ public class UserRestController {
         Optional<UserEntity> optionalUser = userRepository.findById(id);
         //orElseThrow(Supplier) T get() : () -> X
         // X extends Throwable
-        UserEntity user = optionalUser.orElseThrow(
-                () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity user = getOrElseThrow(optionalUser);
         return user;
 
         //return userRepository.findById(id)
         //           .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
     }
 
+    private static UserEntity getOrElseThrow(Optional<UserEntity> optionalUser) {
+        return optionalUser.orElseThrow(
+                () -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+    }
+
     @GetMapping("/{email}/")
     public UserEntity getUserByEmail(@PathVariable String email){
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        return getOrElseThrow(userRepository.findByEmail(email));
     }
 
 
     @PatchMapping("/{email}/")
     public UserEntity updateUser(@PathVariable String email,@RequestBody UserEntity userDetail){
-        UserEntity userByEmail = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity userByEmail = getOrElseThrow(userRepository.findByEmail(email));
         //setter method 호출
         userByEmail.setName(userDetail.getName());
         return userRepository.save(userByEmail);
@@ -72,8 +74,7 @@ public class UserRestController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
-        UserEntity user = userRepository.findById(id)
-                .orElseThrow(() -> new BusinessException("User Not Found", HttpStatus.NOT_FOUND));
+        UserEntity user = getOrElseThrow(userRepository.findById(id));
         userRepository.delete(user);
         //userRepository.deleteById(id);
 
