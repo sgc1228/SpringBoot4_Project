@@ -3,6 +3,7 @@ package com.inspirecamp7.myspringbootproject4.controller;
 import com.inspirecamp7.myspringbootproject4.entity.UserEntity;
 import com.inspirecamp7.myspringbootproject4.repository.UserRepository;
 import jakarta.validation.Valid;
+import org.apache.catalina.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -49,8 +50,12 @@ public class UserController {
     }
     //사용자 수정 Form을 로딩하기
     @GetMapping("/users/edit/{id}")
-    public String showUpdateForm(@PathVariable Long id){
-        return "";
+    public String showUpdateForm(@PathVariable Long id, Model model){
+
+        UserEntity user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid user Id:" + id));
+        model.addAttribute("userForm", user);
+        return "update-user";
     }
 
     @GetMapping("/thymeleaf")
