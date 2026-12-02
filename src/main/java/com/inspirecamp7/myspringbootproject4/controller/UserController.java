@@ -36,9 +36,15 @@ public class UserController {
     @PostMapping("/users/adduser")
     public String signUpUser(
             @Valid @ModelAttribute("userForm") UserEntity user,
-            BindingResult result, Model model) {
+            BindingResult bindingResult) {
+            //입력항목 검증오류가 있다면 add-user.html 페이지로 포워딩 해라
+            if(bindingResult.hasErrors()){
+                return "add-user";
+            }
+            //user 등록
+            userRepository.save(user);
 
-        return "";
+        return "redirect:/users/index";
     }
 
 
