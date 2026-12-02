@@ -64,7 +64,12 @@ public class UserController {
             @PathVariable Long id,
             @Valid @ModelAttribute("userForm") UserEntity user,
             BindingResult bindingResult){
-
+        if (bindingResult.hasErrors()) {
+            user.setId(id);
+            return "update-user";
+        }
+        userRepository.save(user);
+        return "redirect:/index";
     }
 
     @GetMapping("/thymeleaf")
