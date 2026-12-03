@@ -21,7 +21,8 @@ public class UserInfoUserDetailsService implements UserDetailsService {
         Optional<UserInfo> optionalUserInfo = userInfoRepository.findByEmail(username);
         Optional<UserInfoUserDetails> userInfoUserDetailsOptional =
                 optionalUserInfo.map(userInfoEntity -> new UserInfoUserDetails(userInfoEntity));
-
-        return null;
+        UserInfoUserDetails userDetails = userInfoUserDetailsOptional
+                .orElseThrow(() -> new UsernameNotFoundException("Security User Not Found " + username));
+        return userDetails;
     }
 }
