@@ -41,7 +41,6 @@ public class UserInfoUserDetails implements UserDetails {
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
     }
-    
     /*
         getUsername과 getPassword 메서드는 
         AuthenticationManager가 인증처리를 할때 호출된다.
