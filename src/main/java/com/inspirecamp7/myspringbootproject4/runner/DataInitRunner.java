@@ -34,7 +34,6 @@ public class DataInitRunner implements CommandLineRunner {
     private void createStudents() {
         log.info("Creating students...");
 
-
         // Computer Science students
         Student student1 = createStudentWithDetail(
                 "Alice Johnson", "CS001",

@@ -20,7 +20,7 @@ public class StudentDetail {
     @Column(name = "student_detail_id")
     private Long id;
     
-    @Column(nullable = false)
+    @Column
     private String address;
     
     @Column(nullable = false, unique = true)
