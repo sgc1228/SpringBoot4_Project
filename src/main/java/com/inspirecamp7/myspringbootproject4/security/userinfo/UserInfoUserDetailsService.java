@@ -34,6 +34,6 @@ public class UserInfoUserDetailsService implements UserDetailsService {
         //password 인코딩하기
         userInfo.setPassword(passwordEncoder.encode(userInfo.getPassword()));
         UserInfo savedUserInfo = userInfoRepository.save(userInfo);
-        return savedUserInfo.getName() + " user added!!";
+        return savedUserInfo.getEmail() + " user added!!";
     }
 }
