@@ -35,6 +35,7 @@ public class UserRestController {
 
     //User 목록조회
     @GetMapping
+    //Admin Role 사용자만 접근 가능
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public List<UserEntity> getUsers(){
 //        List<UserEntity> userEntityList = userRepository.findAll();
@@ -44,6 +45,7 @@ public class UserRestController {
 
     //Id(PK)로 User 조회
     @GetMapping("/{id}")
+    //User Role 사용자만 접근 가능
     @PreAuthorize("hasAuthority('ROLE_USER')")
     public UserEntity getUserById(@PathVariable Long id){
         Optional<UserEntity> optionalUser = userRepository.findById(id);
