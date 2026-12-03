@@ -19,9 +19,9 @@ public class UserInfoUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Optional<UserInfo> optionalUserInfo = userInfoRepository.findByEmail(username);
-        Optional<UserInfoUserDetails> userInfoUserDetailsOptional =
+        Optional<UserInfoUserDetails> optionalUserInfoUserDetails =
                 optionalUserInfo.map(userInfoEntity -> new UserInfoUserDetails(userInfoEntity));
-        UserInfoUserDetails userDetails = userInfoUserDetailsOptional
+        UserInfoUserDetails userDetails = optionalUserInfoUserDetails
                 .orElseThrow(() -> new UsernameNotFoundException("Security User Not Found " + username));
         return userDetails;
     }
