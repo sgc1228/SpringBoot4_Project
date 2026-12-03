@@ -26,7 +26,7 @@ public class StudentDetail {
     @Column(nullable = false, unique = true)
     private String phoneNumber;
 
-    @Column(nullable = false, unique = true)
+    @Column(unique = true)
     private String email;
     
     @Column
