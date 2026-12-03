@@ -1,5 +1,6 @@
 package com.inspirecamp7.myspringbootproject4.security.config;
 
+import com.inspirecamp7.myspringbootproject4.security.userinfo.UserInfoUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -28,19 +29,24 @@ public class SecurityConfig {
 
     //UserDetailsService 인터페이스를 구현한 클래스가 InMemoryUserDetailsManager 이고,
     //인증처리 될 때 InMemoryUserDetailsManager의 UserDetails 리턴타입인 loadUserByUsername(username) 메서드가 호출됨
+//    @Bean
+//    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+//        //ADMIN Role
+//        UserDetails admin = User.withUsername("adminboot")
+//                .password(encoder.encode("pwd1"))
+//                .roles("ADMIN")
+//                .build();
+//        //User Role
+//        UserDetails user = User.withUsername("userboot")
+//                .password(encoder.encode("pwd2"))
+//                .roles("USER")
+//                .build();
+//        return new InMemoryUserDetailsManager(admin, user);
+//    }
+
     @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-        //ADMIN Role
-        UserDetails admin = User.withUsername("adminboot")
-                .password(encoder.encode("pwd1"))
-                .roles("ADMIN")
-                .build();
-        //User Role
-        UserDetails user = User.withUsername("userboot")
-                .password(encoder.encode("pwd2"))
-                .roles("USER")
-                .build();
-        return new InMemoryUserDetailsManager(admin, user);
+    public UserDetailsService userDetailsService() {
+        return new UserInfoUserDetailsService();
     }
 
     @Bean
