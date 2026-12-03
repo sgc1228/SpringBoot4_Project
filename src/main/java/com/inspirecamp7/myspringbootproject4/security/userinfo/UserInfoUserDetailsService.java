@@ -28,6 +28,12 @@ public class UserInfoUserDetailsService implements UserDetailsService {
         return userInfoRepository.findByEmail(username)
                 .map(UserInfoUserDetails::new)
                 .orElseThrow(()-> new UsernameNotFoundException("Security User Not Found " + username));
+    }
 
+    public String addUser(UserInfo userInfo) {
+        //password 인코딩하기
+        userInfo.setPassword(passwordEncoder.encode(userInfo.getPassword()));
+        UserInfo savedUserInfo = userInfoRepository.save(userInfo);
+        return savedUserInfo.getName() + " user added!!";
     }
 }
