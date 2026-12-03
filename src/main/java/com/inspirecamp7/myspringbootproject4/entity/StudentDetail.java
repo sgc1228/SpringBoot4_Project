@@ -15,7 +15,6 @@ import java.time.LocalDate;
 @Setter
 //Owner(주인) - FK(외래키)를 가진 쪽이 주인임
 public class StudentDetail {
-    
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "student_detail_id")
@@ -24,10 +23,10 @@ public class StudentDetail {
     @Column(nullable = false)
     private String address;
     
-    @Column(nullable = false)
+    @Column(nullable = false, unique = true)
     private String phoneNumber;
-    
-    @Column
+
+    @Column(nullable = false, unique = true)
     private String email;
     
     @Column
