@@ -24,8 +24,8 @@ public class Student {
     private String studentNumber;
 
     @OneToOne(fetch = FetchType.LAZY,
-            mappedBy = "student"
-    )
+            mappedBy = "student",
+            cascade = CascadeType.ALL)
     private StudentDetail studentDetail;
 
 }
