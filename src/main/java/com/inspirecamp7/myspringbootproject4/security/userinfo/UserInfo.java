@@ -19,6 +19,7 @@ public class UserInfo {
     @Column(nullable = false)
     private String name;
 
+    //인증할 때 사용하는 username
     @Column(unique = true, nullable = false)
     private String email;
 
