@@ -2,6 +2,7 @@ package com.inspirecamp7.myspringbootproject4.security.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.User;
@@ -15,8 +16,10 @@ import org.springframework.security.web.SecurityFilterChain;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
-//웹시큐리티 활성화
+//웹시큐리티(인증) 활성화
 @EnableWebSecurity
+//메서드시큐리티(권한체크) 활성화
+@EnableMethodSecurity
 public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -27,10 +30,12 @@ public class SecurityConfig {
     //인증처리 될 때 InMemoryUserDetailsManager의 UserDetails 리턴타입인 loadUserByUsername(username) 메서드가 호출됨
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+        //ADMIN Role
         UserDetails admin = User.withUsername("adminboot")
                 .password(encoder.encode("pwd1"))
                 .roles("ADMIN")
                 .build();
+        //User Role
         UserDetails user = User.withUsername("userboot")
                 .password(encoder.encode("pwd2"))
                 .roles("USER")
@@ -42,7 +47,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> {
+                    //"/api/users/welcome" 경로는 인증 필요 없음
                     auth.requestMatchers("/api/users/welcome").permitAll()
+                    //"/api/users/**" 경로는 인증을 해야만 접근 가능함
                             .requestMatchers("/api/users/**").authenticated();
                 })
                 .formLogin(withDefaults())
