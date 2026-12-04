@@ -51,6 +51,24 @@ public class StudentDTO {
     } //StudentDetailDTO
 
     //응답(Response)데이터를 저장하는 Static Inner 클래스
+//    @Data
+//    @NoArgsConstructor
+//    @AllArgsConstructor
+//    @Builder
+//    public static class Response {
+//        private Long id;
+//        private String name;
+//        private String studentNumber;
+//
+//        public static Response fromEntity(Student student) {
+//            return Response.builder() //StudentDTO.ResponseBuilder
+//                    .id(student.getId())
+//                    .name(student.getName())
+//                    .studentNumber(student.getStudentNumber())
+//                    .build(); //StudentDTO.Response
+//        }
+//    }//StudentDTO.Response
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
@@ -59,13 +77,37 @@ public class StudentDTO {
         private Long id;
         private String name;
         private String studentNumber;
+        private StudentDetailResponse detail;
 
         public static Response fromEntity(Student student) {
-            return Response.builder() //StudentDTO.ResponseBuilder
+            StudentDetailResponse detailResponse = student.getStudentDetail() != null
+                    ? StudentDetailResponse.builder()
+                    .id(student.getStudentDetail().getId())
+                    .address(student.getStudentDetail().getAddress())
+                    .phoneNumber(student.getStudentDetail().getPhoneNumber())
+                    .email(student.getStudentDetail().getEmail())
+                    .dateOfBirth(student.getStudentDetail().getDateOfBirth())
+                    .build()
+                    : null;
+
+            return Response.builder()
                     .id(student.getId())
                     .name(student.getName())
                     .studentNumber(student.getStudentNumber())
-                    .build(); //StudentDTO.Response
+                    .detail(detailResponse)
+                    .build();
         }
-    }//StudentDTO.Response
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class StudentDetailResponse {
+        private Long id;
+        private String address;
+        private String phoneNumber;
+        private String email;
+        private LocalDate dateOfBirth;
+    }//StduentDTO.StudentDetailResponse
 }
