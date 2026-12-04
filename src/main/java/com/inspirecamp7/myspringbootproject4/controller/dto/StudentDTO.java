@@ -97,7 +97,7 @@ public class StudentDTO {
                     .detail(detailResponse)
                     .build();
         }
-    }
+    }//StudentDTO.Response
 
     @Data
     @NoArgsConstructor
