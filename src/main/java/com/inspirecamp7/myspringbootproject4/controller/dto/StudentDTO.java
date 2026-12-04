@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.controller.dto;
 
 import com.inspirecamp7.myspringbootproject4.entity.Student;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
@@ -8,6 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDate;
 
 public class StudentDTO {
     //요청(Request)데이터를 저장하는 Static Inner 클래스
@@ -23,7 +26,29 @@ public class StudentDTO {
         @NotBlank(message = "Student number is required")
         @Size(max = 20, message = "Student number cannot exceed 20 characters")
         private String studentNumber;
+
+        @Valid
+        private StudentDetailDTO detailRequest;
     }//StudentDTO.Request
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class StudentDetailDTO {
+        @NotBlank(message = "Address is required")
+        @Size(max = 200, message = "Address cannot exceed 200 characters")
+        private String address;
+
+        @NotBlank(message = "Phone number is required")
+        @Size(max = 20, message = "Phone number cannot exceed 20 characters")
+        private String phoneNumber;
+
+        @Size(max = 100, message = "Email cannot exceed 100 characters")
+        private String email;
+
+        private LocalDate dateOfBirth;
+    } //StudentDetailDTO
 
     //응답(Response)데이터를 저장하는 Static Inner 클래스
     @Data
