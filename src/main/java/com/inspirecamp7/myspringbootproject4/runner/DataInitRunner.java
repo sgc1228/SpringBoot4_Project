@@ -77,6 +77,11 @@ public class DataInitRunner implements CommandLineRunner {
     private void createStudents(List<Department> departments) {
         log.info("Creating students...");
 
+        Department cs = departments.get(0);  //Computer Science
+        Department ee = departments.get(1);  //Electrical Engineering
+        Department me = departments.get(2);  //Mechanical Engineering
+        Department ba = departments.get(3);  //Business Administration
+
         // Computer Science students
         Student student1 = createStudentWithDetail(
                 "Alice Johnson", "CS001",
