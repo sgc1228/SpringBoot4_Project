@@ -24,7 +24,9 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.willThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+//요청(Request)
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+//응답(Response)
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -82,12 +84,14 @@ class DepartmentControllerTest {
             // When & Then
             mockMvc.perform(get("/api/departments"))
                     .andDo(print())                               // 요청/응답 내용을 콘솔에 출력 ( 디버깅용 )
-                    .andExpect(status().isOk())
-                    .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().isOk()) //status code 200 check
+                    .andExpect(content().contentType(MediaType.APPLICATION_JSON)) //content type이 json인지 체크
                     .andExpect(jsonPath("$", hasSize(2)))         // $ 는 JSON 최상위 ( 여기서는 배열 )
                     .andExpect(jsonPath("$[0].code").value("CS"))
+                    .andExpect(jsonPath("$[0].name").value("Computer Science"))
                     .andExpect(jsonPath("$[0].studentCount").value(2))
                     .andExpect(jsonPath("$[1].code").value("EE"))
+                    .andExpect(jsonPath("$[1].name").value("Electrical Engineering"))
                     .andExpect(jsonPath("$[1].studentCount").value(0));
         }
 
