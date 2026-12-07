@@ -28,6 +28,15 @@ public class DataInitRunner implements CommandLineRunner {
     public void run(String... args) throws Exception {
         log.info("Starting data initialization...");
 
+        // Check if data already exists
+        if (departmentRepository.count() > 0) {
+            log.info("Data already exists, skipping initialization");
+            return;
+        }
+
+        // Create departments
+        List<Department> departments = createDepartments();
+
         // Create students
         createStudents();
 
