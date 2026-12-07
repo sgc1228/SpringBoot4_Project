@@ -29,7 +29,7 @@ public class DataInitRunner implements CommandLineRunner {
         log.info("Starting data initialization...");
 
         // Check if data already exists
-        if (departmentRepository.count() > 0) {
+        if (departmentRepository.count() > 0 && studentRepository.count() > 0) {
             log.info("Data already exists, skipping initialization");
             return;
         }
@@ -38,7 +38,7 @@ public class DataInitRunner implements CommandLineRunner {
         List<Department> departments = createDepartments();
 
         // Create students
-        createStudents();
+        createStudents(departments);
 
         log.info("Data initialization completed successfully");
     }
@@ -74,7 +74,7 @@ public class DataInitRunner implements CommandLineRunner {
         return departments;
     }
 
-    private void createStudents() {
+    private void createStudents(List<Department> departments) {
         log.info("Creating students...");
 
         // Computer Science students
