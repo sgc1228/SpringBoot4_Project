@@ -165,6 +165,7 @@ public class DataInitRunner implements CommandLineRunner {
         Student student = Student.builder()
                 .name(name)
                 .studentNumber(studentNumber)
+                .department(department)
                 //양방향 연관관계 설정 Student 객체와 StudentDetail 객체를 연결
                 .studentDetail(detail)
                 .build();
