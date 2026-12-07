@@ -107,7 +107,7 @@ class DepartmentRepositoryTest {
                 "서울시 강동구", "010-1111-2222", "hong@example.com", LocalDate.of(2004, 3, 15)
         );
         createStudentWithDetail(
-                "김영희", "20260002", cs,
+                "김영희", "20260002", math,
                 "서울시 송파구", "010-3333-4444", "kim@example.com", LocalDate.of(2004, 7, 20)
         );
 
@@ -132,8 +132,8 @@ class DepartmentRepositoryTest {
 
         // then
         assertThat(departments).hasSize(2);
-        assertThat(csStudentCount).isEqualTo(2L);
-        assertThat(mathStudentCount).isEqualTo(0L);
+        assertThat(csStudentCount).isEqualTo(1L);
+        assertThat(mathStudentCount).isEqualTo(1L);
     }
 
     @Test
