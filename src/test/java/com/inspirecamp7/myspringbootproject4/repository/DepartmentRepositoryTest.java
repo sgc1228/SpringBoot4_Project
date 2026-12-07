@@ -203,7 +203,8 @@ class DepartmentRepositoryTest {
         Department found = result.get();
         assertThat(found.getStudents()).hasSize(2);
         assertThat(found.getStudents())
-                .extracting(Student::getName, s -> s.getStudentDetail().getPhoneNumber(), s -> s.getStudentDetail().getEmail())
+                .extracting(Student::getName, s -> s.getStudentDetail().getPhoneNumber(),
+                        s -> s.getStudentDetail().getEmail())
                 .containsExactlyInAnyOrder(
                         org.assertj.core.groups.Tuple.tuple("홍길동", "010-1111-2222", "hong@example.com"),
                         org.assertj.core.groups.Tuple.tuple("김영희", "010-3333-4444", "kim@example.com")
