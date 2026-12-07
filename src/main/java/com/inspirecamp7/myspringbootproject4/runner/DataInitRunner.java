@@ -1,4 +1,5 @@
 package com.inspirecamp7.myspringbootproject4.runner;
+import com.inspirecamp7.myspringbootproject4.entity.Department;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import com.inspirecamp7.myspringbootproject4.entity.StudentDetail;
 import com.inspirecamp7.myspringbootproject4.repository.DepartmentRepository;
@@ -31,6 +32,37 @@ public class DataInitRunner implements CommandLineRunner {
         createStudents();
 
         log.info("Data initialization completed successfully");
+    }
+
+    private List<Department> createDepartments() {
+        log.info("Creating departments...");
+
+        Department computerScience = Department.builder()
+                .name("Computer Science")
+                .code("CS")
+                .build();
+
+        Department electricalEngineering = Department.builder()
+                .name("Electrical Engineering")
+                .code("EE")
+                .build();
+
+        Department mechanicalEngineering = Department.builder()
+                .name("Mechanical Engineering")
+                .code("ME")
+                .build();
+
+        Department businessAdministration = Department.builder()
+                .name("Business Administration")
+                .code("BA")
+                .build();
+
+        List<Department> departments = departmentRepository.saveAll(
+                List.of(computerScience, electricalEngineering, mechanicalEngineering, businessAdministration)
+        );
+
+        log.info("Created {} departments", departments.size());
+        return departments;
     }
 
     private void createStudents() {
