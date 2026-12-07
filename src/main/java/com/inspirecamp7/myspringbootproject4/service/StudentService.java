@@ -31,7 +31,7 @@ public class StudentService {
 //                .toList();
 
         //findAll() 대신 Fetch Join 을 사용하여 N+1 문제를 해결한다
-        return studentRepository.findAllWithStudentDetail()
+        return studentRepository.findAllWithDetails()
                 .stream()
                 .map(StudentDTO.Response::fromEntity)
                 .toList();
