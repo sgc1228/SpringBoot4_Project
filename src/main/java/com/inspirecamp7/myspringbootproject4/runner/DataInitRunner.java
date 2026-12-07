@@ -19,7 +19,7 @@ import java.util.List;
 @Order(1)
 @RequiredArgsConstructor
 @Slf4j
-@Profile("test")
+@Profile("prod")
 public class DataInitRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;
