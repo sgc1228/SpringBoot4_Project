@@ -1,6 +1,7 @@
 package com.inspirecamp7.myspringbootproject4.runner;
 import com.inspirecamp7.myspringbootproject4.entity.Student;
 import com.inspirecamp7.myspringbootproject4.entity.StudentDetail;
+import com.inspirecamp7.myspringbootproject4.repository.DepartmentRepository;
 import com.inspirecamp7.myspringbootproject4.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +20,7 @@ import java.util.List;
 public class DataInitRunner implements CommandLineRunner {
 
     private final StudentRepository studentRepository;
+    private final DepartmentRepository departmentRepository;
 
     @Override
     @Transactional
