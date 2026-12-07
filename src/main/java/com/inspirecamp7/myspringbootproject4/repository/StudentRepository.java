@@ -42,7 +42,7 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
             + "WHERE s.department.id = :departmentId")
     List<Student> findByDepartmentId(@Param("departmentId") Long departmentId);
 
-    //학과별 학생 수 ( 학과 하나를 대상으로 할 때 사용 )
+    //학과별 학생 수 ( 학과를 삭제할때 학과에 소속된 학생이 있으면 삭제하지 못함, 삭제하기 전에 호출되는 메서드)
     @Query("SELECT COUNT(s) FROM Student s WHERE s.department.id = :departmentId")
     Long countByDepartmentId(@Param("departmentId") Long departmentId);
 
