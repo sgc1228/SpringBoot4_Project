@@ -44,6 +44,7 @@ class DepartmentRepositoryTest {
         Student student = Student.builder()
                 .name(name)
                 .studentNumber(studentNumber)
+                //Student에 Deppartment 저장
                 .department(department)
                 .build();
 
@@ -52,10 +53,13 @@ class DepartmentRepositoryTest {
                 .phoneNumber(phoneNumber)
                 .email(email)
                 .dateOfBirth(dateOfBirth)
+                //StudentDetail에 Student 저장
                 .student(student)
                 .build();
 
+        //Student 에 StudentDetail 저장
         student.setStudentDetail(detail);
+        //Department에 Student 저장
         department.getStudents().add(student);
 
         return entityManager.persist(student);
@@ -87,6 +91,47 @@ class DepartmentRepositoryTest {
 
         // then
         assertThat(result).isEmpty();
+    }
+
+    @Test
+    @DisplayName("findAll() 조회 시 소속 학생 컬렉션 접근에 따른 지연 로딩 동작을 확인한다 (findAllSummaries 비교용)")
+    void findAll_lazyLoadingComparison() {
+        // given
+        Department cs = createDepartment("컴퓨터공학과", "CS");
+        Department math = createDepartment("수학과", "MATH");
+
+        createStudentWithDetail(
+                "홍길동", "20260001", cs,
+                "서울시 강동구", "010-1111-2222", "hong@example.com", LocalDate.of(2004, 3, 15)
+        );
+        createStudentWithDetail(
+                "김영희", "20260002", cs,
+                "서울시 송파구", "010-3333-4444", "kim@example.com", LocalDate.of(2004, 7, 20)
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        // when
+        List<Department> departments = departmentRepository.findAll();
+
+        // 영속성 컨텍스트가 열려 있는 상태에서 students에 접근하면 학과 수만큼 추가 SELECT가 발생할 수 있음
+        long csStudentCount = departments.stream()
+                .filter(d -> d.getCode().equals("CS"))
+                .findFirst()
+                .map(d -> (long) d.getStudents().size())
+                .orElse(0L);
+
+        long mathStudentCount = departments.stream()
+                .filter(d -> d.getCode().equals("MATH"))
+                .findFirst()
+                .map(d -> (long) d.getStudents().size())
+                .orElse(0L);
+
+        // then
+        assertThat(departments).hasSize(2);
+        assertThat(csStudentCount).isEqualTo(2L);
+        assertThat(mathStudentCount).isEqualTo(0L);
     }
 
     @Test
