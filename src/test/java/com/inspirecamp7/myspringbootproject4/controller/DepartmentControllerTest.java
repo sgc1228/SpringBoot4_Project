@@ -117,6 +117,7 @@ class DepartmentControllerTest {
             given(departmentService.getDepartmentById(1L)).willReturn(csResponse());
 
             mockMvc.perform(get("/api/departments/{id}", 1L))
+                    .andDo(print())
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.id").value(1))
                     .andExpect(jsonPath("$.name").value("Computer Science"))
